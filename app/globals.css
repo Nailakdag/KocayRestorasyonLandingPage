@@ -1,0 +1,229 @@
+@import "tailwindcss";
+
+/*
+ * Tasarım jetonları. Palet doğrudan Koçay logosundan: çatı ve siluetin lacivertı,
+ * arkasındaki açık mavi halka ve markayı çerçeveleyen bordo dişli. Geri kalan
+ * her şey bu üçünün etrafındaki nötr iskelet.
+ *
+ * İsimler kasıtlı olarak Tailwind'in varsayılan paletiyle çakışmıyor (aqua/wine/
+ * navy) — böylece "sky-400 acaba bizimki mi?" sorusu hiç doğmuyor.
+ */
+@theme {
+  /* Lacivert rampası */
+  --color-ink: #061523;
+  --color-navy-950: #040f1b;
+  --color-navy-900: #08203a;
+  --color-navy-800: #0c2a47;
+  --color-navy-700: #123a5e;
+  --color-navy-600: #1a4e7a;
+  --color-navy-500: #25679b;
+
+  /* Logonun açık mavisi */
+  --color-aqua-500: #2fa8e0;
+  --color-aqua-400: #4fbff0;
+  --color-aqua-300: #84d6f7;
+  --color-aqua-100: #dcf1fc;
+
+  /* Logonun bordo dişlisi */
+  --color-wine-700: #5e1622;
+  --color-wine-600: #7a1e2c;
+  --color-wine-500: #9b2b3c;
+  --color-wine-300: #d98a96;
+
+  /* Nötrler ve metin */
+  --color-steel: #8da4bc;
+  --color-steel-dark: #5a7590;
+  --color-fog: #eaf2f9;
+  --color-fog-muted: #a9bed2;
+
+  /* Yüzey ve çizgiler (alfa taşıyan jetonlar) */
+  --color-raised: rgba(255, 255, 255, 0.045);
+  --color-hairline: rgba(132, 214, 247, 0.16);
+  --color-hairline-strong: rgba(132, 214, 247, 0.34);
+
+  /* Tipografi — değişkenler next/font tarafından basılıyor */
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-montserrat), "Montserrat", ui-sans-serif, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+
+  --radius-card: 20px;
+
+  --shadow-card: 0 24px 60px -32px rgba(3, 12, 22, 0.85);
+  --shadow-lift: 0 32px 80px -34px rgba(3, 12, 22, 0.95);
+  --shadow-glow:
+    0 0 0 1px rgba(132, 214, 247, 0.22), 0 18px 50px -22px rgba(47, 168, 224, 0.45);
+}
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  /*
+   * `clip` değil `hidden` kullanmak sticky'yi bozuyor: overflow:hidden yeni bir
+   * kaydırma bağlamı açtığı için Sistem Akışı bölümünün sabitlenen sahnesi
+   * viewport'a değil o bağlama yapışıyordu. `clip` taşmayı kesiyor ama kaydırma
+   * bağlamı açmıyor.
+   */
+  html {
+    overflow-x: clip;
+    scroll-behavior: smooth;
+    /* Sabit üst çubuk yüksekliği — sayfa içi bağlantılar menünün altına düşmesin */
+    scroll-padding-top: 88px;
+  }
+
+  body {
+    overflow-x: clip;
+    background-color: var(--color-ink);
+    color: var(--color-fog);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-heading);
+    letter-spacing: -0.02em;
+  }
+
+  ::selection {
+    background: rgba(79, 191, 240, 0.28);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-aqua-400);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(132, 214, 247, 0.35) transparent;
+  }
+
+  *::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background: rgba(132, 214, 247, 0.28);
+    border-radius: 999px;
+    border: 3px solid transparent;
+    background-clip: content-box;
+  }
+
+  *::-webkit-scrollbar-thumb:hover {
+    background: rgba(132, 214, 247, 0.5);
+    background-clip: content-box;
+  }
+}
+
+@layer components {
+  /* Teknik çizim ızgarası — hero ve hizmetler bölümünün arka planı */
+  .blueprint-grid {
+    background-image:
+      linear-gradient(rgba(132, 214, 247, 0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(132, 214, 247, 0.06) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(ellipse 100% 80% at 50% 30%, black 20%, transparent 78%);
+  }
+
+  .blueprint-grid-soft {
+    background-image:
+      linear-gradient(rgba(132, 214, 247, 0.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(132, 214, 247, 0.045) 1px, transparent 1px);
+    background-size: 72px 72px;
+    mask-image: radial-gradient(ellipse 90% 70% at 50% 0%, black 10%, transparent 70%);
+  }
+
+  /* Boru hattında sürekli dolaşım hissi veren kesikli çizgi */
+  .pipe-ambient {
+    stroke-dasharray: 14 42;
+    animation: pipe-flow 2.4s linear infinite;
+  }
+
+  @keyframes pipe-flow {
+    to {
+      stroke-dashoffset: -56;
+    }
+  }
+
+  /* Galeri karesi hover'da fotoğrafı yaklaştırır */
+  .group:hover .zoom-target {
+    transform: scale(1.07);
+  }
+
+  /* Form alanları — aynı görünüm input/select/textarea'da tekrar etmesin */
+  .field {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--color-hairline);
+    border-radius: 12px;
+    padding: 0.75rem 1rem;
+    font-size: 14px;
+    color: var(--color-fog);
+    transition:
+      border-color 0.2s ease,
+      background 0.2s ease;
+  }
+
+  .field::placeholder {
+    color: var(--color-steel-dark);
+  }
+
+  .field:focus {
+    border-color: var(--color-aqua-400);
+    background: rgba(255, 255, 255, 0.07);
+    outline: none;
+  }
+
+  .field-select {
+    appearance: none;
+    background-image:
+      linear-gradient(45deg, transparent 50%, var(--color-aqua-300) 50%),
+      linear-gradient(135deg, var(--color-aqua-300) 50%, transparent 50%);
+    background-position:
+      calc(100% - 18px) calc(50% + 2px),
+      calc(100% - 13px) calc(50% + 2px);
+    background-size:
+      5px 5px,
+      5px 5px;
+    background-repeat: no-repeat;
+  }
+
+  .field-select option {
+    background: var(--color-navy-800);
+    color: var(--color-fog);
+  }
+}
+
+/*
+ * Sitedeki bütün scroll animasyonları dekoratif; daha az hareket isteyen
+ * kullanıcıya statik düzen veriyoruz.
+ */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .pipe-ambient {
+    animation: none;
+  }
+
+  .group:hover .zoom-target {
+    transform: none;
+  }
+}
